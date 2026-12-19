@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blender CAD Lab | Espacio 3D y Transformaciones</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-badge">3D</div>
+      <div>
+        <h1>BLENDER CAD LAB</h1>
+        <p>Espacio cartesiano y transformaciones geométricas</p>
+      </div>
+    </div>
+    <div class="user-pill" id="userBadge">
+      <span class="dot"></span>
+      <span id="userBadgeText">Sin registro</span>
+    </div>
+  </header>
+
+  <main class="container no-print">
+    <!-- Pantalla de inicio / Registro -->
+    <section id="welcomeView" class="card hero-card active">
+      <div class="hero-content">
+        <span class="tag">PROYECTO PRÁCTICO • CAD</span>
+        <h2>Domina el espacio 3D y las transformaciones en Blender</h2>
+        <p class="muted">
+          Recorre los 3 niveles teóricos interactivos, prueba el simulador de ejes y aprueba la evaluación final de 10 preguntas (mínimo <strong>7.0 / 10.0</strong>) para generar tu certificado en PDF.
+        </p>
+
+        <form id="registerForm" class="register-form">
+          <label for="studentName">Nombre completo del estudiante</label>
+          <div class="input-row">
+            <input
+              type="text"
+              id="studentName"
+              name="studentName"
+              placeholder="Ej. Bruno Mejia"
+              required
+              minlength="3"
+              autocomplete="name"
+            />
+            <button type="submit" class="btn btn-primary">Comenzar curso</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="axis-preview">
+          <div class="axis-line x"><span>X</span></div>
+          <div class="axis-line y"><span>Y</span></div>
+          <div class="axis-line z"><span>Z</span></div>
+          <div class="cube-3d">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de progreso y navegación -->
+    <section id="dashboardView" class="hidden">
+      <div class="progress-panel card">
+        <div class="progress-header">
+          <div>
+            <span class="mini-label">PROGRESO DEL CURSO</span>
+            <h3 id="progressTitle">0 de 3 niveles completados</h3>
+          </div>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <nav class="level-tabs" aria-label="Navegación de niveles">
+          <button class="tab-btn active" data-target="level1">1. Básico</button>
+          <button class="tab-btn" data-target="level2">2. Intermedio</button>
+          <button class="tab-btn" data-target="level3">3. Avanzado</button>
+          <button class="tab-btn tab-quiz" data-target="quizSection">Evaluación Final (10 pts)</button>
+        </nav>
+      </div>
+
+      <!-- NIVEL 1: BÁSICO -->
+      <article id="level1" class="card content-section active">
+        <div class="section-head">
+          <span class="tag tag-basic">NIVEL 1 • BÁSICO</span>
+          <h2>Ejes X, Y, Z y sistema cartesiano en Blender</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-box axis-x-box">
+            <h4>Eje X (Rojo)</h4>
+            <p>Controla la dirección horizontal <strong>izquierda ↔ derecha</strong>. Es el ancho del objeto en la vista frontal.</p>
+          </div>
+          <div class="info-box axis-y-box">
+            <h4>Eje Y (Verde)</h4>
+            <p>Controla la <strong>profundidad</strong> (adelante ↔ atrás) en la escena 3D de Blender.</p>
+          </div>
+          <div class="info-box axis-z-box">
+            <h4>Eje Z (Azul)</h4>
+            <p>Representa la <strong>altura</strong> (arriba ↔ abajo). En Blender, Z siempre apunta hacia arriba.</p>
+          </div>
+        </div>
+
+        <div class="split-box">
+          <div>
+            <h3>Conceptos clave</h3>
+            <ul class="clean-list">
+              <li><strong>Origen del mundo (0, 0, 0):</strong> punto donde se cruzan los ejes X, Y y Z.</li>
+              <li><strong>Coordenadas Globales:</strong> fijas respecto a la escena completa.</li>
+              <li><strong>Coordenadas Locales:</strong> giran junto con el propio objeto.</li>
+              <li><strong>Vista Ortográfica vs. Perspectiva:</strong> la ortográfica mantiene las líneas paralelas (ideal para CAD) y la perspectiva simula el ojo humano.</li>
+            </ul>
+          </div>
+
+          <div class="mini-activity">
+            <h4>Actividad rápida • Identifica el eje</h4>
+            <p>Si quieres <strong>elevar un cubo</strong> hacia arriba sin moverlo a los lados, ¿qué eje debes usar?</p>
+            <div class="choice-row">
+              <button class="chip-btn" onclick="checkMiniActivity(1, 'X', this)">Eje X</button>
+              <button class="chip-btn" onclick="checkMiniActivity(1, 'Y', this)">Eje Y</button>
+              <button class="chip-btn" onclick="checkMiniActivity(1, 'Z', this)">Eje Z</button>
+            </div>
+            <p class="feedback" id="feedback1"></p>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn btn-primary" onclick="completeLevel(1, 'level2')">Marcar Básico completado e ir a Intermedio →</button>
+        </div>
+      </article>
+
+      <!-- NIVEL 2: INTERMEDIO -->
+      <article id="level2" class="card content-section hidden">
+        <div class="section-head">
+          <span class="tag tag-mid">NIVEL 2 • INTERMEDIO</span>
+          <h2>Transformaciones básicas: Grab, Rotate y Scale</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-box">
+            <h4>Mover (Grab) — <code>G</code></h4>
+            <p>Desplaza el objeto. Combínalo con <code>G + X</code>, <code>G + Y</code> o <code>G + Z</code> para bloquear el eje.</p>
+          </div>
+          <div class="info-box">
+            <h4>Rotar (Rotate) — <code>R</code></h4>
+            <p>Gira el objeto alrededor del punto pivote. Puedes escribir grados exactos, por ejemplo <code>R + Z + 90</code>.</p>
+          </div>
+          <div class="info-box">
+            <h4>Escalar (Scale) — <code>S</code></h4>
+            <p>Cambia el tamaño. Usa <code>Shift + eje</code> (ej. <code>S + Shift + Z</code>) para escalar en los otros dos ejes.</p>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-controls">
+            <h4>Simulador de transformación en vivo</h4>
+            <label>Posición X (<span id="valTx">0</span> px)
+              <input type="range" id="ctrlTx" min="-60" max="60" value="0" />
+            </label>
+            <label>Posición Y (<span id="valTy">0</span> px)
+              <input type="range" id="ctrlTy" min="-40" max="40" value="0" />
+            </label>
+            <label>Rotación Z (<span id="valRz">0</span>°)
+              <input type="range" id="ctrlRz" min="-180" max="180" value="0" />
+            </label>
+            <label>Escala (<span id="valSc">1.0</span>x)
+              <input type="range" id="ctrlSc" min="0.5" max="1.6" step="0.1" value="1" />
+            </label>
+            <button type="button" class="btn btn-secondary" id="resetLabBtn">Reiniciar pieza</button>
+          </div>
+          <div class="lab-stage">
+            <div class="lab-piece" id="labPiece">CAD</div>
+          </div>
+        </div>
+
+        <div class="mini-activity">
+          <h4>Actividad rápida • Atajo de teclado</h4>
+          <p>¿Qué combinación usas para <strong>rotar una pieza exactamente 90° en el eje Z</strong>?</p>
+          <div class="choice-row">
+            <button class="chip-btn" onclick="checkMiniActivity(2, 'G', this)">G + Z + 90</button>
+            <button class="chip-btn" onclick="checkMiniActivity(2, 'R', this)">R + Z + 90</button>
+            <button class="chip-btn" onclick="checkMiniActivity(2, 'S', this)">S + X + 90</button>
+          </div>
+          <p class="feedback" id="feedback2"></p>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn btn-secondary" onclick="switchTab('level1')">← Volver</button>
+          <button class="btn btn-primary" onclick="completeLevel(2, 'level3')">Marcar Intermedio completado e ir a Avanzado →</button>
+        </div>
+      </article>
+
+      <!-- NIVEL 3: AVANZADO -->
+      <article id="level3" class="card content-section hidden">
+        <div class="section-head">
+          <span class="tag tag-adv">NIVEL 3 • AVANZADO</span>
+          <h2>Escala no uniforme, Apply Scale y precisión CAD</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-box warning-box">
+            <h4>¿Qué pasa si no aplicas la escala?</h4>
+            <p>Si escalas un cubo en Modo Objeto a <code>(2.5, 1.0, 1.0)</code>, herramientas como <em>Bevel</em> o modificadores se deformarán porque Blender sigue calculando el tamaño base como <code>1.0</code>.</p>
+          </div>
+          <div class="info-box success-box">
+            <h4>Solución profesional: <code>Ctrl + A → Scale</code></h4>
+            <p>Reinicia los valores de escala a <strong>(1.0, 1.0, 1.0)</strong> conservando la forma visual real. Es obligatorio antes de exportar piezas CAD o aplicar detalles finos.</p>
+          </div>
+        </div>
+
+        <div class="split-box">
+          <div>
+            <h3>Lista de control antes de exportar</h3>
+            <ul class="clean-list">
+              <li><strong>Apply Scale:</strong> verificar que X, Y, Z marquen <code>1.000</code> en el panel Transform (tecla <code>N</code>).</li>
+              <li><strong>Punto de Origen (Pivot):</strong> ubicarlo en el centro de la geometría o en la base de apoyo para facilitar ensambles.</li>
+              <li><strong>Snap (Imán):</strong> usar <em>Increment</em> o <em>Vertex</em> para alinear bordes sin huecos milimétricos.</li>
+              <li><strong>Padre / Hijo (<code>Ctrl + P</code>):</strong> vincular sub-piezas para que se muevan como un conjunto.</li>
+            </ul>
+          </div>
+
+          <div class="mini-activity">
+            <h4>Actividad rápida • Diagnóstico CAD</h4>
+            <p>Al aplicar un bisel (<em>Bevel</em>) se ve estirado en un solo lado. ¿Cuál es la causa más común?</p>
+            <div class="choice-row">
+              <button class="chip-btn" onclick="checkMiniActivity(3, 'scale', this)">Escala no aplicada</button>
+              <button class="chip-btn" onclick="checkMiniActivity(3, 'grid', this)">Grilla oculta</button>
+              <button class="chip-btn" onclick="checkMiniActivity(3, 'color', this)">Color del viewport</button>
+            </div>
+            <p class="feedback" id="feedback3"></p>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn btn-secondary" onclick="switchTab('level2')">← Volver</button>
+          <button class="btn btn-primary" onclick="completeLevel(3, 'quizSection')">Marcar Avanzado completado e ir al Examen →</button>
+        </div>
+      </article>
+
+      <!-- EVALUACIÓN FINAL -->
+      <article id="quizSection" class="card content-section hidden">
+        <div class="section-head">
+          <span class="tag tag-quiz">EVALUACIÓN FINAL • 10 PUNTOS</span>
+          <h2>Prueba de conocimientos</h2>
+          <p class="muted">Responde las 10 preguntas. Nota mínima para aprobar y descargar certificado: <strong>7.0 / 10.0</strong>.</p>
+        </div>
+
+        <form id="quizForm"></form>
+
+        <div class="section-footer">
+          <button type="button" class="btn btn-secondary" onclick="switchTab('level3')">← Repasar Nivel 3</button>
+          <button type="button" class="btn btn-primary" id="submitQuizBtn">Calificar evaluación</button>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+          <h3 id="resultTitle"></h3>
+          <p id="resultScore"></p>
+          <p id="resultMsg" class="muted"></p>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary hidden" id="downloadPdfBtn">Descargar certificado en PDF</button>
+            <button type="button" class="btn btn-secondary" id="retryQuizBtn">Reintentar evaluación</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Certificado imprimible / PDF -->
+  <section id="certificatePrint" class="certificate-sheet">
+    <div class="cert-border">
+      <div class="cert-header">
+        <span class="cert-logo">BLENDER CAD LAB</span>
+        <span class="cert-code" id="certCode">ID: CAD-2026</span>
+      </div>
+      <p class="cert-subtitle">CERTIFICADO DE APROBACIÓN</p>
+      <p class="cert-text">Se otorga el presente reconocimiento a:</p>
+      <h2 id="certStudentName">Nombre del Estudiante</h2>
+      <p class="cert-text">
+        Por haber completado los 3 niveles teóricos (Básico, Intermedio y Avanzado) del módulo
+        <strong>Espacio cartesiano 3D y transformaciones geométricas básicas en Blender</strong>
+        y aprobar la evaluación final automatizada.
+      </p>
+      <div class="cert-stats">
+        <div>
+          <span class="stat-label">CALIFICACIÓN FINAL</span>
+          <strong id="certScore">10.0 / 10.0</strong>
+        </div>
+        <div>
+          <span class="stat-label">ESTADO</span>
+          <strong>APROBADO</strong>
+        </div>
+        <div>
+          <span class="stat-label">FECHA</span>
+          <strong id="certDate"></strong>
+        </div>
+      </div>
+      <div class="cert-footer">
+        <div class="sig-line">
+          <span>Proyecto Práctico • Materia CAD</span>
+        </div>
+        <div class="sig-line">
+          <span>Validación QA en GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
